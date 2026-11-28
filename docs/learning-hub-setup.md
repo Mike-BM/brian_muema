@@ -56,3 +56,12 @@ The first version uses **manual verification**. A learner pays to the Pochi la B
 shown on the page and enters the M-Pesa confirmation code. The admin checks it against the
 M-Pesa message and marks it as paid. Nothing is described as paid until it has been verified.
 Pochi la Biashara has no public API for automatic confirmation, so this is the supported route.
+
+## Managing pathways, courses and fees (admin)
+
+Sign in to the admin portal. The **Learning Hub Studio** tab now starts with *Pathways, Courses & Fees*:
+
+- **Courses** – add, edit, delete, publish/unpublish and reorder pathways and courses. New courses start as drafts; a course must be published before enrolment can open.
+- **Fees & payment** – default fees, consultation lengths and fees, and the payment method/number/instructions shown to learners. Enter the Pochi la Biashara number here; it is stored in the database, not in the repository.
+
+All of these actions are admin-only (checked on the server). Run `npm run test:admin` to test the rules.

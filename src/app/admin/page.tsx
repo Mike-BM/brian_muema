@@ -23,6 +23,7 @@ import {
   BookOpen
 } from "lucide-react";
 import { LearningHubAdmin } from "@/components/admin/LearningHubAdmin";
+import { CatalogAdmin } from "@/components/admin/CatalogAdmin";
 
 interface Project {
   id: string;
@@ -1015,6 +1016,7 @@ export default function AdminPage() {
         {/* Dedicated Learning Hub Studio */}
         {(activeSection === 'learning-hub' || activeSection === 'all') && (
           <div id="learning-hub-admin-section" className="mb-12">
+            <CatalogAdmin />
             <LearningHubAdmin />
           </div>
         )}
