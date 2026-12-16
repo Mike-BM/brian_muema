@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getLearningHubData, isLearningHubLive } from "@/lib/learning-hub-data";
+import { getPublishedCourseSlugs } from "@/lib/learning-hub-db";
+import { CoursesCallout } from "@/components/learning-hub/CoursesCallout";
 import { LearningHubComingSoon } from "@/components/learning-hub/LearningHubComingSoon";
 import { LearningHubHero } from "@/components/learning-hub/LearningHubHero";
 import { LearningPathsSection } from "@/components/learning-hub/LearningPathsSection";
@@ -33,14 +35,22 @@ export const dynamic = "force-dynamic";
 
 export default async function LearningHubPage() {
   // Not live yet: show the "Stay tuned" page and never even load the content.
+  const hasCourses = (await getPublishedCourseSlugs()).length > 0;
+
   if (!(await isLearningHubLive())) {
-    return <LearningHubComingSoon />;
+    return (
+      <>
+        {hasCourses && <CoursesCallout />}
+        <LearningHubComingSoon />
+      </>
+    );
   }
 
   const data = await getLearningHubData();
 
   return (
     <div className="flex flex-col min-h-screen">
+      {hasCourses && <CoursesCallout />}
       <LearningHubHero />
       <LearningPathsSection paths={data.paths} />
       <LearningResourcesSection resources={data.resources} />

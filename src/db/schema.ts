@@ -5,6 +5,7 @@ import {
   pgTable,
   text,
   timestamp,
+  unique,
   uuid,
 } from 'drizzle-orm/pg-core';
 
@@ -55,6 +56,20 @@ export const lhCourses = pgTable('lh_courses', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const lhWaitlist = pgTable(
+  'lh_waitlist',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => lhCourses.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    email: text('email').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique('lh_waitlist_course_id_email_key').on(t.courseId, t.email)]
+);
 
 export type LhCourse = typeof lhCourses.$inferSelect;
 export type LhPathway = typeof lhPathways.$inferSelect;
