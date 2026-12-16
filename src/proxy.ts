@@ -8,8 +8,9 @@ const ADMIN_ONLY_GET = ['/api/learning-hub', '/api/credentials'];
 export async function proxy(request: NextRequest) {
   const pathName = request.nextUrl.pathname;
 
-  // Public API routes that don't need auth (contact form and the login endpoint itself)
-  const isPublicApi = pathName === '/api/contact' || pathName === '/api/auth';
+  // Public API routes that don't need auth (contact form, course waitlist and the login endpoint itself)
+  const isPublicApi =
+    pathName === '/api/contact' || pathName === '/api/auth' || pathName === '/api/learning-hub/waitlist';
 
   if (pathName.startsWith('/api') && !isPublicApi) {
     const needsAdmin =

@@ -65,3 +65,37 @@ Sign in to the admin portal. The **Learning Hub Studio** tab now starts with *Pa
 - **Fees & payment** – default fees, consultation lengths and fees, and the payment method/number/instructions shown to learners. Enter the Pochi la Biashara number here; it is stored in the database, not in the repository.
 
 All of these actions are admin-only (checked on the server). Run `npm run test:admin` to test the rules.
+
+
+## Public course pages and waitlist (stage 3)
+
+Stage 3 adds the public side of the courses. Visitors need no account.
+
+- **`/learning-hub/courses`**: the catalogue, headed "Learn data analysis, step by step". It lists only **published** courses in published pathways.
+- **`/learning-hub/courses/<course-slug>`**: one course (what you will learn, who it is for, what is needed, the fee). While enrolment is closed it shows a **waitlist form**. When enrolment is open it shows a "Message to enrol" button until online enrolment arrives in a later stage.
+- Courses that are **drafts** (or in an unpublished pathway) cannot be seen and show "not found". Nothing appears publicly until you publish a course in the admin.
+- The Learning Hub page shows a "View courses" banner only when at least one course is published.
+
+### One-time step after deploying stage 3
+
+Add the waitlist table, the same way as in stage 1: paste the contents of
+`db/migrations/002_learning_hub_waitlist.sql` into the Neon **SQL Editor** and run it (or run `npm run db:migrate`).
+It is safe to run again. Until this is done the waitlist form will show a friendly error.
+
+### The waitlist
+
+- Stores a name and an email for a course. The email is saved in lower case, so one person cannot join the same course twice.
+- Protected by a hidden spam field and a limit of 8 attempts per 10 minutes per visitor.
+- The email is used only to tell people when enrolment opens. To read the list, run in the Neon SQL editor:
+
+  ```sql
+  SELECT c.title, w.name, w.email, w.created_at
+  FROM lh_waitlist w JOIN lh_courses c ON c.id = w.course_id
+  ORDER BY c.title, w.created_at;
+  ```
+
+  (An admin screen for the waitlist can be added in a later stage.)
+
+### Before you publish the first course
+
+Fill in the course details in the admin (summary, description, what you will learn, duration, format). Empty parts are hidden on the page, so a half-filled course looks thin rather than broken.

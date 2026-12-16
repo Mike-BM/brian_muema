@@ -14,6 +14,8 @@ import {
   effectiveFees,
   getCourseBySlug,
   getSettings,
+  joinWaitlist,
+  validateWaitlist,
   listPathwaysWithCourses,
   parseSettings,
   type Db,
@@ -148,8 +150,51 @@ async function main() {
     await assert.rejects(() => d.delete(schema.lhPathways).where(eq(schema.lhPathways.id, pathwayId)));
   });
 
+  console.log('Waitlist');
+  await check('the form accepts good details and tidies them (email to lower case, spaces trimmed)', () => {
+    const r = validateWaitlist({ name: '  Amina   Otieno ', email: ' Amina@Example.COM ' });
+    assert.deepEqual(r, { ok: true, value: { name: 'Amina Otieno', email: 'amina@example.com' } });
+  });
+  await check('the form rejects a missing name, a bad email and over-long values', () => {
+    assert.equal(validateWaitlist({ name: '', email: 'a@b.co' }).ok, false);
+    assert.equal(validateWaitlist({ name: 'A', email: 'not-an-email' }).ok, false);
+    assert.equal(validateWaitlist({ name: 'A'.repeat(121), email: 'a@b.co' }).ok, false);
+    assert.equal(validateWaitlist({ name: 'A', email: 'a'.repeat(200) + '@b.co' }).ok, false);
+    assert.equal(validateWaitlist({ name: 42, email: null }).ok, false);
+  });
+  await check('a draft course cannot be joined (it behaves as if it does not exist)', async () => {
+    assert.equal(await joinWaitlist(db, 'basic-excel', { name: 'A', email: 'a@b.co' }), 'not_found');
+    assert.equal((await d.select().from(schema.lhWaitlist)).length, 0);
+  });
+  await check('an unknown course cannot be joined', async () => {
+    assert.equal(await joinWaitlist(db, 'no-such-course', { name: 'A', email: 'a@b.co' }), 'not_found');
+  });
+  await check('a published course can be joined, once per email (any capitals)', async () => {
+    await d.update(schema.lhCourses).set({ status: 'published' }).where(eq(schema.lhCourses.slug, 'basic-excel'));
+    assert.equal(await joinWaitlist(db, 'basic-excel', { name: 'Amina', email: 'amina@example.com' }), 'joined');
+    const again = validateWaitlist({ name: 'Amina O', email: 'AMINA@example.com' });
+    assert.ok(again.ok);
+    if (again.ok) assert.equal(await joinWaitlist(db, 'basic-excel', again.value), 'already');
+    assert.equal((await d.select().from(schema.lhWaitlist)).length, 1);
+  });
+  await check('the same email can join a different course', async () => {
+    await d.update(schema.lhCourses).set({ status: 'published' }).where(eq(schema.lhCourses.slug, 'python-for-beginners'));
+    assert.equal(await joinWaitlist(db, 'python-for-beginners', { name: 'Amina', email: 'amina@example.com' }), 'joined');
+    assert.equal((await d.select().from(schema.lhWaitlist)).length, 2);
+  });
+  await check('the database refuses an email that is not lower case', async () => {
+    const courseId = (await d.select().from(schema.lhCourses).where(eq(schema.lhCourses.slug, 'basic-excel')))[0].id;
+    await assert.rejects(() => d.insert(schema.lhWaitlist).values({ courseId, name: 'X', email: 'X@Y.CO' }));
+  });
+  await check('deleting a course removes its waitlist entries', async () => {
+    await d.update(schema.lhCourses).set({ status: 'draft' }).where(eq(schema.lhCourses.slug, 'python-for-beginners'));
+    const c = (await d.select().from(schema.lhCourses).where(eq(schema.lhCourses.slug, 'python-for-beginners')))[0];
+    await d.delete(schema.lhCourses).where(eq(schema.lhCourses.id, c.id));
+    assert.equal((await d.select().from(schema.lhWaitlist)).length, 1);
+  });
+
   console.log('Typed schema matches the SQL');
-  for (const [name, table] of [['lh_settings', schema.lhSettings], ['lh_pathways', schema.lhPathways], ['lh_courses', schema.lhCourses]] as const) {
+  for (const [name, table] of [['lh_settings', schema.lhSettings], ['lh_pathways', schema.lhPathways], ['lh_courses', schema.lhCourses], ['lh_waitlist', schema.lhWaitlist]] as const) {
     await check(`${name}: columns are identical`, async () => {
       const rows = await d.execute(sql`select column_name from information_schema.columns where table_name = ${name}`);
       const fromDb = (rows.rows as { column_name: string }[]).map((r) => r.column_name).sort();

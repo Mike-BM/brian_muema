@@ -99,3 +99,39 @@ export async function getCourseBySlug(
   if (opts.publishedOnly && (row.course.status !== 'published' || !row.pathway.published)) return null;
   return { ...row.course, pathway: row.pathway };
 }
+
+export interface WaitlistInput {
+  name: string;
+  email: string;
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Cleans and checks a waitlist form. Returns the tidy values, or a message that is safe to show the visitor. */
+export function validateWaitlist(raw: { name?: unknown; email?: unknown }): { ok: true; value: WaitlistInput } | { ok: false; error: string } {
+  const name = typeof raw.name === 'string' ? raw.name.replace(/\s+/g, ' ').trim() : '';
+  const email = typeof raw.email === 'string' ? raw.email.trim().toLowerCase() : '';
+  if (!name) return { ok: false, error: 'Please enter your name.' };
+  if (name.length > 120) return { ok: false, error: 'That name is too long.' };
+  if (!EMAIL_RE.test(email) || email.length > 200) return { ok: false, error: 'Please enter a valid email address.' };
+  return { ok: true, value: { name, email } };
+}
+
+/**
+ * Adds a person to a course's waitlist. Only published courses accept signups.
+ * Joining twice is harmless: the second time reports `already` instead of creating a duplicate.
+ */
+export async function joinWaitlist(
+  db: Db,
+  courseSlug: string,
+  input: WaitlistInput
+): Promise<'joined' | 'already' | 'not_found'> {
+  const course = await getCourseBySlug(db, courseSlug, { publishedOnly: true });
+  if (!course) return 'not_found';
+  const inserted = await db
+    .insert(schema.lhWaitlist)
+    .values({ courseId: course.id, name: input.name, email: input.email })
+    .onConflictDoNothing({ target: [schema.lhWaitlist.courseId, schema.lhWaitlist.email] })
+    .returning({ id: schema.lhWaitlist.id });
+  return inserted.length > 0 ? 'joined' : 'already';
+}
