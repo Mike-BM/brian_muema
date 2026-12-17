@@ -2,12 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { HubFooter } from "./learning-hub/HubFooter";
 
 export function Footer() {
   const pathname = usePathname();
 
   if (pathname.startsWith('/admin')) {
     return null;
+  }
+
+  if (pathname.startsWith('/learning-hub')) {
+    return <HubFooter />;
   }
 
   return (

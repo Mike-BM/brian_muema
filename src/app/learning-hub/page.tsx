@@ -14,15 +14,15 @@ import { LearningAccessSection } from "@/components/learning-hub/LearningAccessS
 import { LearningContactSection } from "@/components/learning-hub/LearningContactSection";
 
 export const metadata: Metadata = {
-  title: "Learning Hub | Brian Muema Michael",
+  title: "Learning Hub",
   description:
     "Learning Hub coming soon. A space for practical learning in Data Analysis and Data Science. Stay tuned.",
   openGraph: {
     title: "Learning Hub | Learn by Doing. Build with Data.",
     description:
-      "A dedicated space for practical learning, knowledge sharing and skill development in Data Analysis and Data Science by Brian Muema Michael.",
+      "A dedicated space for practical learning, knowledge sharing and skill development in Data Analysis and Data Science.",
     url: "https://brianmuema.com/learning-hub",
-    siteName: "Brian Muema Michael Portfolio",
+    siteName: "Learning Hub",
     type: "website",
   },
   alternates: {

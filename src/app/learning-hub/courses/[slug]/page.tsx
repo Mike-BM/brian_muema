@@ -29,14 +29,14 @@ async function load(slug: string) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const data = await load(slug);
-  if (!data) return { title: "Course not found | Brian Muema Michael", robots: { index: false, follow: false } };
+  if (!data) return { title: "Course not found | Learning Hub", robots: { index: false, follow: false } };
   const { course } = data;
   const description = course.summary || `${course.title}: a practical course in the Learning Hub.`;
   const url = `https://brianmuema.com/learning-hub/courses/${course.slug}`;
   return {
-    title: `${course.title} | Learning Hub | Brian Muema Michael`,
+    title: `${course.title} | Learning Hub`,
     description,
-    openGraph: { title: course.title, description, url, siteName: "Brian Muema Michael Portfolio", type: "website" },
+    openGraph: { title: course.title, description, url, siteName: "Learning Hub", type: "website" },
     alternates: { canonical: url },
   };
 }
@@ -132,7 +132,7 @@ export default async function CoursePage({ params }: PageProps) {
                       Enrolment is open. Online sign-up is being finished, so please send a message to join.
                     </p>
                     <Link
-                      href="/#contact"
+                      href="/learning-hub/contact"
                       className="w-full inline-flex items-center justify-center rounded-md bg-foreground px-6 py-3 text-sm font-medium text-background hover:bg-foreground/90"
                     >
                       Message to enrol

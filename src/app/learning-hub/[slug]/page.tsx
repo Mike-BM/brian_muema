@@ -14,22 +14,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
 
   if (!(await isLearningHubLive())) {
-    return { title: "Learning Hub | Brian Muema Michael", robots: { index: false, follow: false } };
+    return { title: "Learning Hub", robots: { index: false, follow: false } };
   }
 
   const path = await getLearningPathBySlug(slug);
 
   if (!path) {
     return {
-      title: "Learning Path Not Found | Brian Muema Michael",
+      title: "Learning Path Not Found | Learning Hub",
     };
   }
 
   return {
-    title: `${path.title} | Learning Hub | Brian Muema Michael`,
+    title: `${path.title} | Learning Hub`,
     description: path.description,
     openGraph: {
-      title: `${path.title} — Brian Muema Michael`,
+      title: path.title,
       description: path.headline,
       url: `https://brianmuema.com/learning-hub/${path.slug}`,
     },

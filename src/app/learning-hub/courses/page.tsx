@@ -5,14 +5,14 @@ import { getLearningHubSettings, listPublishedPathways } from "@/lib/learning-hu
 import { CourseCatalogue } from "@/components/learning-hub/CourseCards";
 
 export const metadata: Metadata = {
-  title: "Courses | Learning Hub | Brian Muema Michael",
+  title: "Courses | Learning Hub",
   description:
     "Learn data analysis step by step. Practical courses in Excel, SQL, Python, statistics and AI in data analysis, explained in plain language.",
   openGraph: {
     title: "Learn data analysis, step by step",
     description: "Practical courses in Excel, SQL, Python, statistics and AI in data analysis, explained in plain language.",
     url: "https://brianmuema.com/learning-hub/courses",
-    siteName: "Brian Muema Michael Portfolio",
+    siteName: "Learning Hub",
     type: "website",
   },
   alternates: { canonical: "https://brianmuema.com/learning-hub/courses" },
@@ -60,17 +60,13 @@ export default async function CoursesPage() {
                 The first courses will appear here soon. Send a message to be told when they are ready.
               </p>
               <Link
-                href="/#contact"
+                href="/learning-hub/contact"
                 className="mt-6 inline-flex items-center justify-center rounded-md bg-foreground px-6 py-3 text-sm font-medium text-background hover:bg-foreground/90"
               >
                 Send a message
               </Link>
             </div>
           )}
-          <p className="mt-12 text-center text-sm text-muted-foreground">
-            Curious who is teaching? <Link href="/#about" className="text-primary hover:underline">About Brian</Link> ·{" "}
-            <Link href="/#projects" className="text-primary hover:underline">Projects</Link>
-          </p>
         </div>
       </section>
     </div>
