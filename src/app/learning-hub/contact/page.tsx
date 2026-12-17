@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { HubContactForm } from "@/components/learning-hub/HubContactForm";
+import { HUB_NAME } from "@/components/learning-hub/hub-brand";
 
 export const metadata: Metadata = {
-  title: "Contact | Learning Hub",
+  title: `Contact | ${HUB_NAME}`,
   description: "Ask a question about a course, enrolment or class times.",
   alternates: { canonical: "https://brianmuema.com/learning-hub/contact" },
 };

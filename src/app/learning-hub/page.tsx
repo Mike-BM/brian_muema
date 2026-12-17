@@ -12,17 +12,18 @@ import { LearnerShowcaseSection } from "@/components/learning-hub/LearnerShowcas
 import { ExternalKnowledgeSection } from "@/components/learning-hub/ExternalKnowledgeSection";
 import { LearningAccessSection } from "@/components/learning-hub/LearningAccessSection";
 import { LearningContactSection } from "@/components/learning-hub/LearningContactSection";
+import { HUB_NAME } from "@/components/learning-hub/hub-brand";
 
 export const metadata: Metadata = {
-  title: "Learning Hub",
+  title: HUB_NAME,
   description:
-    "Learning Hub coming soon. A space for practical learning in Data Analysis and Data Science. Stay tuned.",
+    "Coming soon. A space for practical learning in Data Analysis and Data Science. Stay tuned.",
   openGraph: {
-    title: "Learning Hub | Learn by Doing. Build with Data.",
+    title: `${HUB_NAME} | Learn by Doing. Build with Data.`,
     description:
       "A dedicated space for practical learning, knowledge sharing and skill development in Data Analysis and Data Science.",
     url: "https://brianmuema.com/learning-hub",
-    siteName: "Learning Hub",
+    siteName: HUB_NAME,
     type: "website",
   },
   alternates: {

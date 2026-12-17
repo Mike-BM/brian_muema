@@ -3,16 +3,17 @@ import type { Metadata } from "next";
 import { isDatabaseConfigured } from "@/db";
 import { getLearningHubSettings, listPublishedPathways } from "@/lib/learning-hub-db";
 import { CourseCatalogue } from "@/components/learning-hub/CourseCards";
+import { HUB_NAME } from "@/components/learning-hub/hub-brand";
 
 export const metadata: Metadata = {
-  title: "Courses | Learning Hub",
+  title: `Courses | ${HUB_NAME}`,
   description:
     "Learn data analysis step by step. Practical courses in Excel, SQL, Python, statistics and AI in data analysis, explained in plain language.",
   openGraph: {
     title: "Learn data analysis, step by step",
     description: "Practical courses in Excel, SQL, Python, statistics and AI in data analysis, explained in plain language.",
     url: "https://brianmuema.com/learning-hub/courses",
-    siteName: "Learning Hub",
+    siteName: HUB_NAME,
     type: "website",
   },
   alternates: { canonical: "https://brianmuema.com/learning-hub/courses" },

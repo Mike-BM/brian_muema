@@ -6,6 +6,7 @@ import { isDatabaseConfigured } from "@/db";
 import { effectiveFees, getLearningHubSettings, getPublishedCourse } from "@/lib/learning-hub-db";
 import { WaitlistForm } from "@/components/learning-hub/WaitlistForm";
 import { formatFee } from "@/components/learning-hub/CourseCards";
+import { HUB_NAME } from "@/components/learning-hub/hub-brand";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,14 +30,14 @@ async function load(slug: string) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const data = await load(slug);
-  if (!data) return { title: "Course not found | Learning Hub", robots: { index: false, follow: false } };
+  if (!data) return { title: `Course not found | ${HUB_NAME}`, robots: { index: false, follow: false } };
   const { course } = data;
-  const description = course.summary || `${course.title}: a practical course in the Learning Hub.`;
+  const description = course.summary || `${course.title}: a practical course at ${HUB_NAME}.`;
   const url = `https://brianmuema.com/learning-hub/courses/${course.slug}`;
   return {
-    title: `${course.title} | Learning Hub`,
+    title: `${course.title} | ${HUB_NAME}`,
     description,
-    openGraph: { title: course.title, description, url, siteName: "Learning Hub", type: "website" },
+    openGraph: { title: course.title, description, url, siteName: HUB_NAME, type: "website" },
     alternates: { canonical: url },
   };
 }
