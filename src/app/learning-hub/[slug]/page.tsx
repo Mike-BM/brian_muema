@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getLearningHubData, getLearningPathBySlug, isLearningHubLive } from "@/lib/learning-hub-data";
 import { PathDetailView } from "@/components/learning-hub/PathDetailView";
+import { HUB_NAME } from "@/components/learning-hub/hub-brand";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -14,22 +15,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
 
   if (!(await isLearningHubLive())) {
-    return { title: "Learning Hub | Brian Muema Michael", robots: { index: false, follow: false } };
+    return { title: HUB_NAME, robots: { index: false, follow: false } };
   }
 
   const path = await getLearningPathBySlug(slug);
 
   if (!path) {
     return {
-      title: "Learning Path Not Found | Brian Muema Michael",
+      title: `Learning Path Not Found | ${HUB_NAME}`,
     };
   }
 
   return {
-    title: `${path.title} | Learning Hub | Brian Muema Michael`,
+    title: `${path.title} | ${HUB_NAME}`,
     description: path.description,
     openGraph: {
-      title: `${path.title} — Brian Muema Michael`,
+      title: path.title,
       description: path.headline,
       url: `https://brianmuema.com/learning-hub/${path.slug}`,
     },

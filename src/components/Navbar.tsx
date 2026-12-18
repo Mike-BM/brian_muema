@@ -5,13 +5,14 @@ import { ThemeToggle } from "./ThemeToggle";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { HubHeader } from "./learning-hub/HubHeader";
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/#about" },
   { name: "Experience", href: "/#experience" },
   { name: "Projects", href: "/#projects" },
-  { name: "Learning Hub", href: "/learning-hub" },
+  { name: "Data Academy", href: "/learning-hub" },
   { name: "Contact", href: "/#contact" },
 ];
 
@@ -62,6 +63,11 @@ export function Navbar() {
 
   if (pathname.startsWith('/admin')) {
     return null;
+  }
+
+  // Students see the Learning Hub's own header, with no portfolio menu.
+  if (pathname.startsWith('/learning-hub')) {
+    return <HubHeader />;
   }
 
   return (
