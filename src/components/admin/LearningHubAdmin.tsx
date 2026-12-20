@@ -254,8 +254,12 @@ export function LearningHubAdmin() {
 
   const handleShowcaseSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!showcaseForm.learnerName || !showcaseForm.projectTitle || !showcaseForm.description) {
-      setMessage({ text: "Learner name, project title, and description are required.", type: "error" });
+    if (!showcaseForm.learnerName || !showcaseForm.quote) {
+      setMessage({ text: "Student name and their words (what Brian taught them and how it helped) are required.", type: "error" });
+      return;
+    }
+    if (!showcaseImage) {
+      setMessage({ text: "Please upload the student's photo. Students without a photo are not shown on the portfolio.", type: "error" });
       return;
     }
 
@@ -941,7 +945,7 @@ export function LearningHubAdmin() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-foreground">
-                Learner / Coursemate Name *
+                Student Name *
               </label>
               <input
                 type="text"
@@ -969,7 +973,7 @@ export function LearningHubAdmin() {
 
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-foreground">
-                Cohort / Training Context *
+                Group / Where Trained
               </label>
               <input
                 type="text"
@@ -985,7 +989,7 @@ export function LearningHubAdmin() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-foreground">
-                Project Title *
+                Project Title (optional)
               </label>
               <input
                 type="text"
@@ -999,13 +1003,13 @@ export function LearningHubAdmin() {
 
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-foreground">
-                Technologies Used (comma separated)
+                Skills Brian Taught (comma separated)
               </label>
               <input
                 type="text"
                 value={showcaseForm.technologies}
                 onChange={(e) => setShowcaseForm({ ...showcaseForm, technologies: e.target.value })}
-                placeholder="Python, Pandas, Scikit-Learn, Streamlit"
+                placeholder="Excel, SQL, Python"
                 className="w-full p-2.5 bg-background border border-border text-sm text-foreground focus:outline-none focus:border-foreground"
               />
             </div>
@@ -1013,7 +1017,7 @@ export function LearningHubAdmin() {
 
           <div className="space-y-2">
             <label className="text-xs font-bold uppercase tracking-wider text-foreground">
-              Project Description *
+              Project Description (optional)
             </label>
             <textarea
               required
@@ -1027,13 +1031,13 @@ export function LearningHubAdmin() {
 
           <div className="space-y-2">
             <label className="text-xs font-bold uppercase tracking-wider text-foreground">
-              Learner Quote / Feedback
+              What the Student Says * (their own words: what Brian taught them and how it helped)
             </label>
             <textarea
               rows={2}
               value={showcaseForm.quote}
               onChange={(e) => setShowcaseForm({ ...showcaseForm, quote: e.target.value })}
-              placeholder="What did the student say about your training and mentorship?"
+              placeholder="e.g. Brian taught me Excel formulas and pivot tables. It helped me finish my reports in half the time."
               className="w-full p-2.5 bg-background border border-border text-sm text-foreground focus:outline-none focus:border-foreground resize-none"
             ></textarea>
           </div>
@@ -1069,7 +1073,7 @@ export function LearningHubAdmin() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center p-4 bg-muted/20 border border-border">
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-foreground">
-                Project Image / Screenshot
+                Student Photo *
               </label>
               <input
                 id="showcase-image-input"
@@ -1093,7 +1097,7 @@ export function LearningHubAdmin() {
                 className="h-4 w-4 rounded border-border text-primary focus:ring-primary"
               />
               <label htmlFor="consent-check" className="text-xs font-medium text-foreground cursor-pointer">
-                Verified learner permission obtained to showcase project and quotes.
+                The student agreed that their name, photo and words can be shown publicly.
               </label>
             </div>
           </div>
