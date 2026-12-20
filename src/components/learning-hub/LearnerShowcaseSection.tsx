@@ -42,7 +42,7 @@ export function LearnerShowcaseSection({ learners }: LearnerShowcaseSectionProps
                         {learner.learnerName}
                       </h4>
                       <p className="text-xs text-muted-foreground">
-                        {learner.role} • {learner.cohort}
+                        {[learner.role, learner.cohort].filter(Boolean).join(" • ")}
                       </p>
                     </div>
                   </div>

@@ -74,11 +74,23 @@ export async function TeachingSection() {
                     />
                     <figcaption>
                       <p className="font-bold text-foreground">{l.learnerName}</p>
-                      <p className="text-xs text-muted-foreground">{l.role}</p>
-                      <p className="text-xs text-primary">{l.cohort}</p>
+                      {l.role && <p className="text-xs text-muted-foreground">{l.role}</p>}
+                      {l.cohort && <p className="text-xs text-primary">{l.cohort}</p>}
                     </figcaption>
                   </div>
-                  {l.projectTitle && <p className="mt-4 text-sm font-medium text-foreground">{l.projectTitle}</p>}
+                  {l.technologies.length > 0 && (
+                    <div className="mt-4">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Learned</p>
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {l.technologies.map((t) => (
+                          <span key={t} className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {l.projectTitle && <p className="mt-3 text-sm font-medium text-foreground">{l.projectTitle}</p>}
                   {l.quote && (
                     <blockquote className="mt-3 text-sm text-muted-foreground leading-relaxed">
                       <Quote className="h-4 w-4 text-primary mb-1" />

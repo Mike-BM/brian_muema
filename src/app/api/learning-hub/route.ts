@@ -186,10 +186,10 @@ export async function POST(request: Request) {
 
       if (entityType === 'showcase' || entityType === 'learnerShowcase') {
         const learnerName = formData.get('learnerName') as string;
-        const role = (formData.get('role') as string) || 'Coursemate / Data Trainee';
-        const cohort = (formData.get('cohort') as string) || 'Cohort 2024';
-        const projectTitle = formData.get('projectTitle') as string;
-        const description = formData.get('description') as string;
+        const role = (formData.get('role') as string) || '';
+        const cohort = (formData.get('cohort') as string) || '';
+        const projectTitle = (formData.get('projectTitle') as string) || '';
+        const description = (formData.get('description') as string) || '';
         const technologiesRaw = (formData.get('technologies') as string) || '';
         const technologies = technologiesRaw.split(',').map((t) => t.trim()).filter(Boolean);
         const githubUrl = (formData.get('githubUrl') as string) || '';
@@ -198,8 +198,8 @@ export async function POST(request: Request) {
         const publishedWithConsent = formData.get('publishedWithConsent') === 'true' || formData.get('publishedWithConsent') === 'on';
         const imageFile = formData.get('image') as File | null;
 
-        if (!learnerName || !projectTitle || !description) {
-          return jsonNoCache({ error: 'Learner name, project title, and description are required' }, 400);
+        if (!learnerName || !quote) {
+          return jsonNoCache({ error: 'Student name and their words are required' }, 400);
         }
 
         let imagePath = '/assets/project-placeholder.svg';
@@ -221,10 +221,10 @@ export async function POST(request: Request) {
           cohort,
           projectTitle,
           description,
-          technologies: technologies.length > 0 ? technologies : ['Python', 'Pandas'],
+          technologies,
           githubUrl: githubUrl || undefined,
           liveUrl: liveUrl || undefined,
-          quote: quote || 'Learned practical data manipulation and problem solving under Brian’s guidance.',
+          quote,
           publishedWithConsent,
           image: imagePath,
         };
@@ -232,7 +232,7 @@ export async function POST(request: Request) {
         data.learnerShowcase.unshift(newShowcase);
 
         const newContent = Buffer.from(JSON.stringify(data, null, 2)).toString('base64');
-        await updateGithubFile(LEARNING_HUB_PATH, newContent, `Add learner showcase: ${projectTitle}`, currentSha);
+        await updateGithubFile(LEARNING_HUB_PATH, newContent, `Add student testimonial: ${learnerName}`, currentSha);
 
         return jsonNoCache({ success: true, showcase: newShowcase }, 201);
       }
