@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, GraduationCap, Layers, Presentation } from "lucid
 import { getLearningHubData, isLearningHubLive } from "@/lib/learning-hub-data";
 import { HUB_NAME } from "@/components/learning-hub/hub-brand";
 
-/** Portfolio section that shows the teaching work behind the Academy, built from the hub's own content. */
+/** Portfolio section that shows the teaching work behind the hub, built from the hub's own content. */
 export async function TeachingSection() {
   const [hub, live] = await Promise.all([getLearningHubData(), isLearningHubLive()]);
   if (hub.paths.length === 0) return null;
