@@ -12,6 +12,8 @@ import { LearnerShowcaseSection } from "@/components/learning-hub/LearnerShowcas
 import { ExternalKnowledgeSection } from "@/components/learning-hub/ExternalKnowledgeSection";
 import { LearningAccessSection } from "@/components/learning-hub/LearningAccessSection";
 import { LearningContactSection } from "@/components/learning-hub/LearningContactSection";
+import { StudentsGrid } from "@/components/StudentsGrid";
+import { visibleStudents } from "@/lib/students";
 import { HUB_NAME } from "@/components/learning-hub/hub-brand";
 
 export const metadata: Metadata = {
@@ -37,12 +39,24 @@ export const dynamic = "force-dynamic";
 export default async function LearningHubPage() {
   // Not live yet: show the "Stay tuned" page and never even load the content.
   const hasCourses = (await getPublishedCourseSlugs()).length > 0;
+  const students = visibleStudents((await getLearningHubData()).learnerShowcase);
 
   if (!(await isLearningHubLive())) {
     return (
       <>
         {hasCourses && <CoursesCallout />}
         <LearningHubComingSoon />
+        {students.length > 0 && (
+          <section className="pb-16 sm:pb-20 bg-background">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+              <StudentsGrid
+                students={students}
+                title="Students who learned here"
+                subtitle="What they learned, in their own words, shown with their permission."
+              />
+            </div>
+          </section>
+        )}
       </>
     );
   }
@@ -57,7 +71,7 @@ export default async function LearningHubPage() {
       <LearningResourcesSection resources={data.resources} />
       <WorkshopsSection workshops={data.workshops} />
       <PracticalProjectsSection projects={data.projects} />
-      <LearnerShowcaseSection learners={data.learnerShowcase} />
+      {students.length > 0 && <LearnerShowcaseSection learners={students} />}
       <ExternalKnowledgeSection sites={data.externalKnowledgeSites} />
       <LearningAccessSection />
       <LearningContactSection />
