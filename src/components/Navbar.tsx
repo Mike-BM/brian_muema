@@ -6,13 +6,14 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { HubHeader } from "./learning-hub/HubHeader";
+import { HUB_NAME } from "./learning-hub/hub-brand";
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/#about" },
   { name: "Experience", href: "/#experience" },
   { name: "Projects", href: "/#projects" },
-  { name: "Teaching", href: "/#teaching" },
+  { name: HUB_NAME, href: "/learning-hub" },
   { name: "Contact", href: "/#contact" },
 ];
 
